@@ -1,0 +1,7 @@
+{
+  "name": "Copy of ZenRoot TCM",
+  "description": "An interactive, voice-enabled Traditional Chinese Medicine assistant that diagnoses patterns and prescribes personalized eating plans and acupressure points.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
