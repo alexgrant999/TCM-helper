@@ -1,18 +1,33 @@
 -- =============================================================
 -- TCM Flashcards: Fu (Yang) Organs
+-- Supabase / PostgreSQL compatible
 -- =============================================================
 -- The six Fu organs are hollow, yang organs responsible for
 -- receiving, transforming, and transmitting food and waste.
 -- Each Fu organ is paired with a Zang (Yin) organ.
 -- =============================================================
+-- HOW TO USE:
+--   1. Open your Supabase project → SQL Editor
+--   2. Paste this entire file and click Run
+-- =============================================================
 
 CREATE TABLE IF NOT EXISTS flashcards_fu_organs (
-    id          INTEGER PRIMARY KEY AUTOINCREMENT,
-    organ       TEXT    NOT NULL,   -- Name of the Fu organ
-    category    TEXT    NOT NULL,   -- Topic category (e.g., Functions, Paired Organ)
-    question    TEXT    NOT NULL,
-    answer      TEXT    NOT NULL
+    id          BIGINT      GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    organ       TEXT        NOT NULL,   -- Name of the Fu organ
+    category    TEXT        NOT NULL,   -- Topic category (e.g., Functions, Paired Organ)
+    question    TEXT        NOT NULL,
+    answer      TEXT        NOT NULL,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- Enable Row Level Security (Supabase best practice)
+ALTER TABLE flashcards_fu_organs ENABLE ROW LEVEL SECURITY;
+
+-- Allow anyone to read flashcards (public read policy)
+CREATE POLICY "Allow public read access"
+    ON flashcards_fu_organs
+    FOR SELECT
+    USING (true);
 
 -- =============================================================
 -- GALLBLADDER (Dǎn / 胆)
@@ -114,9 +129,9 @@ INSERT INTO flashcards_fu_organs (organ, category, question, answer) VALUES
 ('Triple Burner', 'Key Point',        'What is TB-6 (Zhigou) commonly used for?',                                'TB-6 is the Jing-River (Metal) point of the Triple Burner meridian, commonly used for constipation, hypochondriac pain, and flank pain. It is excellent for moving Qi and alleviating stagnation.');
 
 -- =============================================================
--- Helpful summary query
+-- Helpful summary query (run in Supabase SQL Editor)
 -- =============================================================
 -- SELECT organ, COUNT(*) AS card_count
 -- FROM flashcards_fu_organs
 -- GROUP BY organ
--- ORDER BY id;
+-- ORDER BY MIN(id);
